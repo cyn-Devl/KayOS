@@ -1,0 +1,11 @@
+# Ensure native and tooling source files count in GitHub language statistics.
+*.kt linguist-detectable=true
+*.java linguist-detectable=true
+*.cpp linguist-detectable=true
+*.h linguist-detectable=true
+*.rs linguist-detectable=true
+*.go linguist-detectable=true
+*.py linguist-detectable=true
+*.m linguist-detectable=true
+*.js linguist-detectable=true
+*.css linguist-detectable=true
