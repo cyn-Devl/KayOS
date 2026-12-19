@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101426">
+<meta name="description" content="KayOS — Kaypon's modern phone interface prototype">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<title>KayOS • Glass</title>
+</head>
+<body>
+<div class="wallpaper" aria-hidden="true"></div>
+<header class="status" id="status"><span id="status-time">9:41</span><div class="status-icons"><span>◆</span><span>⌁</span><span class="battery">▰</span></div></header>
+<main id="home" class="screen home-screen">
+<div class="greeting"><div class="eyebrow">KAYPON • KAYOS</div><h1 id="clock">9:41</h1><p id="date">Friday, December 18</p></div>
+<section class="widget-row">
+<button class="widget calendar" data-open="Calendar"><span class="widget-label">FRIDAY</span><strong id="daynum">18</strong><span>December 2026</span><div class="mini-dots">● ● ● ● ● ● ●</div></button>
+<button class="widget weather" data-open="Weather"><span class="widget-label">WEATHER</span><div class="weather-icon">☀</div><strong>72°</strong><span>Clear skies</span><small>Monroe • Demo data</small></button>
+</section>
+<button class="search" id="search"><span>⌕</span> Search apps and more <kbd>⌘</kbd></button>
+<section class="app-grid" id="app-grid" aria-label="Applications">
+<button class="app" data-open="Phone"><span class="app-icon phone">☎</span><span>Phone</span></button>
+<button class="app" data-open="Messages"><span class="app-icon messages">▰</span><span>Messages</span></button>
+<button class="app" data-open="Camera"><span class="app-icon camera">◉</span><span>Camera</span></button>
+<button class="app" data-open="Photos"><span class="app-icon photos">✿</span><span>Photos</span></button>
+<button class="app" data-open="KayStore"><span class="app-icon store">✦</span><span>KayStore</span></button>
+<button class="app" data-open="Settings"><span class="app-icon settings">⚙</span><span>Settings</span></button>
+<button class="app" data-open="Files"><span class="app-icon files">▤</span><span>Files</span></button>
+<button class="app" data-open="Clock"><span class="app-icon clock-icon">◷</span><span>Clock</span></button>
+<button class="app" data-open="Notes"><span class="app-icon notes">▧</span><span>Notes</span></button>
+<button class="app" data-open="Calculator"><span class="app-icon calc">＋</span><span>Calculator</span></button>
+<button class="app" data-open="Weather"><span class="app-icon weather-icon-app">☀</span><span>Weather</span></button>
+<button class="app" data-open="Control Center"><span class="app-icon control">☷</span><span>Control</span></button>
+</section>
+<nav class="dock"><button data-open="Phone"><span class="app-icon phone">☎</span></button><button data-open="Messages"><span class="app-icon messages">▰</span></button><button data-open="Browser"><span class="app-icon browser">◎</span></button><button data-open="Camera"><span class="app-icon camera">◉</span></button></nav>
+</main>
+<section id="app-view" class="app-view hidden" aria-live="polite"><div class="app-top"><button id="back" aria-label="Back">‹</button><span id="app-title">App</span><button id="close" aria-label="Close">×</button></div><div id="app-content" class="app-content"></div></section>
+<section id="control-panel" class="control-panel hidden"><div class="panel-grabber"></div><div class="panel-heading"><h2>Control Center</h2><button id="panel-close">Done</button></div><div class="quick-grid"><button class="quick active" data-toggle="wifi">◉<span>Wi-Fi</span></button><button class="quick active" data-toggle="bluetooth">ᛒ<span>Bluetooth</span></button><button class="quick" data-toggle="airplane">✈<span>Airplane</span></button><button class="quick" data-toggle="focus">☾<span>Focus</span></button><button class="quick" data-toggle="dark">◐<span>Dark mode</span></button><button class="quick" data-toggle="power">ϟ<span>Power save</span></button></div><label class="slider-row">☼ Brightness<input id="brightness" type="range" min="30" max="100" value="85"></label><label class="slider-row">♫ Volume<input id="volume" type="range" min="0" max="100" value="65"></label><div class="panel-note">KayOS quick settings • Demo toggles</div></section>
+<div id="toast" class="toast" role="status"></div>
+<div id="gesture-zone" class="gesture-zone" aria-label="Swipe up for Control Center"></div>
+<script src="app.js"></script>
+</body></html>
