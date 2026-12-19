@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(kayos_native LANGUAGES CXX)
+add_library(kayos_native SHARED kayos_native.cpp)
+target_compile_features(kayos_native PRIVATE cxx_std_17)
+target_compile_options(kayos_native PRIVATE -Wall -Wextra)
