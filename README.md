@@ -1,26 +1,28 @@
 # KayOS
 
-Kaypon's responsive phone-interface prototype and Android app foundation.
+Kaypon's modern phone-interface project: a responsive Glass home screen packaged as an Android app, with a native bridge for selected device actions.
 
-## Current stack
-- HTML/CSS/JavaScript: responsive kayOS interface and interactions
-- Capacitor: package the web interface as an Android app
-- Java/Kotlin: Android native shell and platform integrations
-- C/C++ / Rust: optional native modules for performance or low-level features
-- Python: developer tooling, validation, and asset utilities
-- Go: optional future service/API layer
-- Objective-C: optional iOS-specific native integration
+## Implemented layers
+- HTML/CSS/JavaScript — home screen, widgets, app launcher, Control Center, local notes, safe arithmetic calculator, image/file selection, share drafts, wallpaper and appearance.
+- Capacitor — packages the web UI into an Android WebView app.
+- Kotlin — Android Activity and registered KayOS bridge: device information, haptics, Android toast, clipboard, external intents/share sheet, and per-app window brightness.
+- Java — Android device-info compatibility utility.
+- C++17 — JNI utility source and CMake module (optional; not linked into the APK build yet).
+- Rust — reusable tested utility crate (not linked into APK yet).
+- Python — source sanity checker.
+- Go — optional companion-service health endpoint.
+- Objective-C — iOS share/platform helper (iOS target not configured yet).
 
-The project is a user-space app/prototype, not a replacement for Android's operating system or firmware.
+## Honest feature status
+KayOS is an Android app/user-space phone interface, not a replacement OS, launcher, firmware, or iOS runtime. Phone and Messages create drafts/open system apps; they do not silently place calls or send SMS. Weather and KayStore are demo screens. Camera/photos use Android WebView capture/file pickers where supported; full native camera/gallery APIs and system-level controls are future work. Only the Kotlin bridge is currently installed by the Android APK workflow.
 
-## Run the web prototype
-Open `www/index.html` in a browser, or serve the `www` folder locally.
+## Run in browser
+Open www/index.html or serve the www directory with a static server. Some browser/native functions require the packaged Android build.
 
-## Android app setup
-1. Install Node.js and Android Studio on a computer.
-2. Run `npm install`.
-3. Run `npm run android:add` once to generate the Android platform project.
-4. Run `npm run android:sync` to copy the web app into Android.
-5. Open the generated `android/` folder in Android Studio and build/run the APK.
+## Build APK with GitHub Actions
+1. Open https://github.com/cyn-Devl/KayOS/actions/workflows/android-apk.yml
+2. Choose Run workflow (or push a change to main).
+3. Wait for the workflow to finish successfully.
+4. Open that run and download the KayOS-debug-apk artifact.
 
-See `docs/ROADMAP.md` for planned native and multi-language components.
+The generated Android project is built in CI and is not checked into the repository. A successful workflow run is required before claiming the APK build is verified.
